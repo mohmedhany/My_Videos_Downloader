@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Downloader";
+}
+
+<div class="container py-4 py-md-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 col-xl-6">
+
+            <div class="card mb-4">
+                <div class="card-body p-3">
+                    <div class="d-flex align-items-center gap-3 flex-wrap justify-content-center">
+                        <span class="site-badge"><i class="bi bi-play-btn"></i> YouTube</span>
+                        <span class="site-badge"><i class="bi bi-facebook"></i> Facebook</span>
+                        <span class="site-badge"><i class="bi bi-camera"></i> Instagram</span>
+                        <span class="site-badge"><i class="bi bi-music-note-beamed"></i> TikTok</span>
+                        <span class="site-badge"><i class="bi bi-twitter-x"></i> X / Twitter</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-glow">
+                <div class="card-body p-4">
+                    <div class="text-center mb-4">
+                        <div class="display-6 mb-2" style="background: linear-gradient(135deg, var(--accent), var(--accent-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                            <i class="bi bi-cloud-arrow-down-fill"></i>
+                        </div>
+                        <h2 class="card-title mb-1" style="font-size: 1.6rem;">Download Videos & Audio</h2>
+                        <p class="text-muted mb-0">From YouTube, Facebook, Instagram & TikTok</p>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="urlInput" class="form-label"><i class="bi bi-link-45deg me-1"></i>Video / Playlist URL</label>
+                        <input type="url" id="urlInput" class="form-control form-control-lg" placeholder="Paste URL here..." autofocus>
+                    </div>
+
+                    <div id="previewCard" class="mb-3" style="display:none;">
+                        <div class="card bg-transparent border-accent">
+                            <div class="card-body p-3">
+                                <div class="d-flex gap-3 align-items-start">
+                                    <div id="previewThumbWrap" style="width:120px; flex-shrink:0; border-radius:8px; overflow:hidden; background:#000;">
+                                        <img id="previewThumb" src="" alt="" style="width:100%; display:block;">
+                                    </div>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <h6 id="previewTitle" class="mb-1" style="font-size:0.95rem;"></h6>
+                                        <div id="playlistBadge" class="d-flex align-items-center gap-2 mt-1" style="display:none;">
+                                            <span class="badge" style="background:linear-gradient(135deg,var(--accent),#a855f7);"><i class="bi bi-list-ol me-1"></i>Playlist</span>
+                                            <small class="text-muted" id="playlistCount"></small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="customFormatSection" class="mb-3" style="display:none;">
+                        <label class="form-label"><i class="bi bi-file-earmark me-1"></i>Format</label>
+                        <select id="formatSelect" class="form-select form-select-lg">
+                            <option value="">— Select a format —</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button id="downloadBtn" class="btn btn-primary btn-lg flex-grow-1" onclick="startDownload()">
+                            <i class="bi bi-download me-2"></i>Download
+                        </button>
+                        <button id="cancelBtn" class="btn btn-outline-danger btn-lg" style="display:none;" onclick="cancelDownload()">
+                            <i class="bi bi-x-circle me-1"></i>Cancel
+                        </button>
+                    </div>
+
+                    <div id="progressSection" class="mt-4 progress-section" style="display:none;">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span id="statusText" class="text-muted small">
+                                <i class="bi bi-arrow-repeat me-1 spinner"></i> Initializing...
+                            </span>
+                            <span id="percentText" class="fw-semibold" style="color: var(--accent-light);">0%</span>
+                        </div>
+                        <div class="progress mb-2">
+                            <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <small id="speedText" class="text-muted"></small>
+                            <small id="etaText" class="text-muted"></small>
+                        </div>
+
+                        <div id="completeSection" class="mt-4" style="display:none;">
+                            <div class="alert alert-success mb-3">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="bi bi-check-circle-fill fs-5"></i>
+                                    <strong>Download Complete!</strong>
+                                </div>
+                                <div id="fileNameText" class="small mb-1"></div>
+                                <div id="fileSizeText" class="file-size-badge mb-2"></div>
+                                <div id="previewSection" class="mt-2" style="display:none;">
+                                    <div class="media-preview mb-2" id="mediaPreview"></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div id="errorSection" class="mt-3" style="display:none;">
+                            <div class="alert alert-danger mb-0" id="errorText"></div>
+                        </div>
+                    </div>
+
+                    <div id="queueSection" class="mt-4" style="display:none;">
+                        <hr class="my-3" style="border-color: var(--border);">
+                        <h6 class="mb-3" style="font-size:0.85rem;"><i class="bi bi-list-ol me-2"></i>Download Queue</h6>
+                        <div id="queueList"></div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <script src="~/js/download.js" asp-append-version="true"></script>
+}

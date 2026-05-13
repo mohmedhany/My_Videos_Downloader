@@ -1,0 +1,39 @@
+# Build output
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# IDE
+.idea/
+*.sln.DotSettings.user
+
+# Runtime
+Downloads/
+startup.*
+*.log
+*.err
+
+# OS
+Thumbs.db
+.DS_Store
+
+# NuGet
+packages/
+
+# ffmpeg source (app auto-downloads its own)
+ffmpeg-8.1/
+
+# Temp logs from yt-dlp runs
+*.log
+stderr.txt
+stdout.txt
+
+# Study notes
+CONCEPTS.md
+
+# Download engine (user provides their own)
+yt-dlp.exe
